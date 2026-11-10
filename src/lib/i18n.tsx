@@ -3,7 +3,7 @@ import type { Lang } from "./content";
 
 const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; tr: (v: { en: string; ar: string }) => string }>({
   lang: "en",
-  setLang: () => {},
+  setLang: () => { },
   tr: (v) => v.en,
 });
 
@@ -26,16 +26,20 @@ export const useLang = () => useContext(Ctx);
 export function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll(".reveal:not(.is-in)");
+    if (!els.length) return;
+
     const io = new IntersectionObserver(
-      (entries) =>
+      (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
             e.target.classList.add("is-in");
             io.unobserve(e.target);
           }
-        }),
-      { threshold: 0.12 },
+        });
+      },
+      { rootMargin: "0px 0px -30px 0px", threshold: 0.06 },
     );
+
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   });
