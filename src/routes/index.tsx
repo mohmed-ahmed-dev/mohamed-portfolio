@@ -1,10 +1,25 @@
 import { useState, useEffect } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, MessageCircle, X } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+  Menu,
+  MessageCircle,
+  X,
+  Lock,
+} from "lucide-react";
 import portrait from "@/assets/portrait.jpg.asset.json";
 import studio from "@/assets/studio.jpg.asset.json";
-import { CONTACT, STACK, t } from "@/lib/content";
+import { t } from "@/lib/content";
 import { LangProvider, useLang, useReveal } from "@/lib/i18n";
+import {
+  useProfile,
+  useExperiences,
+  useSkills,
+} from "@/lib/data-repository";
 import { Work } from "@/components/portfolio/Work";
 import { cn } from "@/lib/utils";
 
@@ -60,6 +75,7 @@ function Page() {
 
 function Nav() {
   const { tr, lang, setLang } = useLang();
+  const profile = useProfile();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -127,6 +143,16 @@ function Nav() {
               ))}
             </div>
 
+            {/* Admin shortcut button */}
+            <Link
+              to="/admin"
+              className="hidden sm:grid size-8 place-items-center rounded-full border border-border/80 bg-card/60 text-muted-foreground hover:text-foreground hover:border-primary transition-colors"
+              title="CMS Admin Dashboard"
+              aria-label="Admin Dashboard"
+            >
+              <Lock className="size-3.5" />
+            </Link>
+
             {/* Mobile menu toggle button */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
@@ -155,15 +181,22 @@ function Nav() {
               ))}
               <div className="border-t border-border/60 pt-3 flex items-center justify-between">
                 <a
-                  href={CONTACT.whatsapp}
+                  href={profile.whatsapp}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 text-xs font-medium text-accent"
                 >
                   <MessageCircle className="size-4" /> WhatsApp
                 </a>
+                <Link
+                  to="/admin"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground"
+                >
+                  <Lock className="size-3" /> Admin CMS
+                </Link>
                 <a
-                  href={CONTACT.github}
+                  href={profile.github}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground"
@@ -181,7 +214,8 @@ function Nav() {
 
 function HeroTypewriter() {
   const { lang } = useLang();
-  const words = t.hero.roles[lang];
+  const profile = useProfile();
+  const words = profile.roles?.[lang] || t.hero.roles[lang];
   const [wordIdx, setWordIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -220,7 +254,7 @@ function HeroTypewriter() {
     return () => clearTimeout(timer);
   }, [displayed, isDeleting, wordIdx, words]);
 
-  const prefix = t.hero.greetingPrefix[lang];
+  const prefix = profile.greetingPrefix?.[lang] || t.hero.greetingPrefix[lang];
 
   return (
     <div className="mt-8 flex min-h-[44px] flex-wrap items-baseline gap-x-2 text-2xl sm:text-3xl md:text-4xl">
@@ -237,7 +271,9 @@ function HeroTypewriter() {
 }
 
 function Hero() {
-  const { tr } = useLang();
+  const { tr, lang } = useLang();
+  const profile = useProfile();
+
   return (
     <section id="top" className="bg-studio grain relative min-h-screen overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 md:pt-36">
       {/* Decorative ambient gradient orbs */}
@@ -248,24 +284,24 @@ function Hero() {
         <div className="relative z-10 md:col-span-7 md:pt-6">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-card/60 px-3.5 py-1.5 text-xs text-muted-foreground backdrop-blur-sm sm:text-sm">
             <span className="size-2 animate-pulse-dot rounded-full bg-accent" />
-            <span>{tr(t.hero.location)}</span>
+            <span>{tr(profile.location || t.hero.location)}</span>
           </div>
 
           <HeroTypewriter />
 
           <h1 className="font-display text-hero mt-3 font-semibold tracking-tight">
-            <span className="block">{tr(t.hero.line1)}</span>
-            <span className="block text-outline">{tr(t.hero.line2)}</span>
+            <span className="block">{tr(profile.line1 || t.hero.line1)}</span>
+            <span className="block text-outline">{tr(profile.line2 || t.hero.line2)}</span>
             <span className="block">
-              {tr(t.hero.line3).split(" ")[0]}{" "}
+              {tr(profile.line3 || t.hero.line3).split(" ")[0]}{" "}
               <span className="font-serif-accent text-primary">
-                {tr(t.hero.line3).split(" ").slice(1).join(" ")}
+                {tr(profile.line3 || t.hero.line3).split(" ").slice(1).join(" ")}
               </span>
             </span>
           </h1>
 
           <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg sm:leading-relaxed">
-            {tr(t.hero.intro)}
+            {tr(profile.intro || t.hero.intro)}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -305,7 +341,7 @@ function Hero() {
             <div className="absolute -bottom-5 start-4 rounded-xl border border-border/80 bg-paper px-4 py-3 text-paper-foreground shadow-paper sm:-bottom-6 sm:start-6 sm:px-5 sm:py-4 transition-transform duration-300 hover:scale-105">
               <p className="eyebrow text-paper-muted">Varixo Technology</p>
               <p className="font-display mt-0.5 text-sm font-semibold sm:text-base md:text-lg">
-                {tr(t.hero.motto)}
+                {tr(profile.motto || t.hero.motto)}
               </p>
             </div>
           </div>
@@ -347,6 +383,10 @@ function Hero() {
 
 function Story() {
   const { tr } = useLang();
+  const profile = useProfile();
+
+  const facts = profile.facts || t.story.facts;
+
   return (
     <section id="story" className="relative bg-paper py-24 text-paper-foreground sm:py-32 md:py-40">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 md:grid-cols-12 md:gap-16">
@@ -363,7 +403,7 @@ function Story() {
             </div>
             <div className="mt-4 rounded-xl border border-paper-line bg-background p-5 text-foreground shadow-paper sm:absolute sm:-bottom-8 sm:end-0 sm:mt-0 sm:max-w-[17rem] sm:p-6 transition-transform duration-300 hover:-translate-y-1">
               <p className="font-serif-accent text-lg leading-snug sm:text-xl">
-                “{tr(t.story.quote)}”
+                “{tr(profile.storyQuote || t.story.quote)}”
               </p>
             </div>
           </div>
@@ -376,12 +416,12 @@ function Story() {
             {tr(t.story.title3)}
           </h2>
           <div className="mt-8 grid gap-6 text-base leading-relaxed text-paper-muted sm:mt-10 sm:text-lg sm:leading-relaxed md:grid-cols-2 md:gap-8">
-            <p>{tr(t.story.p1)}</p>
-            <p>{tr(t.story.p2)}</p>
+            <p>{tr(profile.storyParagraphs?.p1 || t.story.p1)}</p>
+            <p>{tr(profile.storyParagraphs?.p2 || t.story.p2)}</p>
           </div>
 
           <dl className="mt-12 grid grid-cols-1 gap-6 border-t border-paper-line pt-8 sm:mt-16 sm:grid-cols-3 sm:gap-4 sm:pt-10">
-            {t.story.facts.map((f, i) => (
+            {facts.map((f, i) => (
               <div
                 key={i}
                 className="border-b border-paper-line pb-4 last:border-b-0 sm:border-b-0 sm:border-e sm:pb-0 sm:pe-4 sm:last:border-e-0 transition-transform duration-300 hover:translate-x-1 rtl:hover:-translate-x-1"
@@ -403,6 +443,8 @@ function Story() {
 
 function Journey() {
   const { tr } = useLang();
+  const experiences = useExperiences();
+
   return (
     <section id="journey" className="relative bg-paper pb-28 text-paper-foreground sm:pb-36 md:pb-40">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
@@ -420,13 +462,13 @@ function Journey() {
         </div>
 
         <ol className="mt-12 sm:mt-16 space-y-2">
-          {t.journey.steps.map((s, i) => (
+          {experiences.map((s, i) => (
             <li
-              key={i}
+              key={s.id || i}
               className={cn(
                 "reveal group grid gap-3 border-b border-paper-line py-7 transition-all duration-300 sm:py-9 md:grid-cols-12 md:items-baseline md:gap-4",
                 s.highlight &&
-                "my-4 rounded-2xl border-b-0 bg-background px-5 py-7 text-foreground shadow-2xl ring-1 ring-primary/30 glow-card sm:px-8 sm:py-9 md:px-10",
+                  "my-4 rounded-2xl border-b-0 bg-background px-5 py-7 text-foreground shadow-2xl ring-1 ring-primary/30 glow-card sm:px-8 sm:py-9 md:px-10",
               )}
             >
               <span
@@ -463,6 +505,8 @@ function Journey() {
 
 function Capabilities() {
   const { tr } = useLang();
+  const skills = useSkills();
+
   return (
     <section id="capabilities" className="relative border-t border-border/80 py-24 sm:py-28 md:py-36">
       {/* Subtle ambient light */}
@@ -504,8 +548,8 @@ function Capabilities() {
 
         {/* Technical stack grouping */}
         <div className="reveal mt-16 grid grid-cols-1 gap-8 rounded-2xl border border-border/80 bg-card/30 p-6 backdrop-blur-sm sm:mt-20 sm:grid-cols-2 sm:rounded-3xl sm:p-10 lg:grid-cols-4 lg:p-12">
-          {STACK.map((g) => (
-            <div key={g.group.en} className="border-b border-border/60 pb-6 last:border-b-0 sm:border-b-0 sm:pb-0">
+          {skills.map((g) => (
+            <div key={g.id || g.group.en} className="border-b border-border/60 pb-6 last:border-b-0 sm:border-b-0 sm:pb-0">
               <p className="eyebrow text-accent">{tr(g.group)}</p>
               <ul className="mt-4 space-y-2 font-display text-sm sm:text-base">
                 {g.items.map((x) => (
@@ -541,7 +585,7 @@ function Beyond() {
               className={cn(
                 "reveal rounded-2xl border border-paper-line bg-paper/70 p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 sm:p-8",
                 i === 1 &&
-                "border-transparent bg-background text-foreground shadow-2xl ring-1 ring-border/50 md:-translate-y-6 lg:-translate-y-8",
+                  "border-transparent bg-background text-foreground shadow-2xl ring-1 ring-border/50 md:-translate-y-6 lg:-translate-y-8",
               )}
             >
               <span className="font-mono text-xs opacity-60">0{i + 1}</span>
@@ -563,11 +607,13 @@ function Beyond() {
 }
 
 function Contact() {
-  const { tr } = useLang();
+  const { tr, lang } = useLang();
+  const profile = useProfile();
+
   const links = [
-    { href: `mailto:${CONTACT.email}`, label: CONTACT.email, icon: Mail },
-    { href: CONTACT.linkedin, label: "LinkedIn / Mohamed Ahmed", icon: Linkedin },
-    { href: CONTACT.github, label: "GitHub / mohmed-ahmed-dev", icon: Github },
+    { href: `mailto:${profile.email}`, label: profile.email, icon: Mail },
+    { href: profile.linkedin, label: "LinkedIn / Mohamed Ahmed", icon: Linkedin },
+    { href: profile.github, label: "GitHub / mohmed-ahmed-dev", icon: Github },
   ];
 
   return (
@@ -592,7 +638,7 @@ function Contact() {
             </p>
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <a
-                href={CONTACT.whatsapp}
+                href={profile.whatsapp}
                 target="_blank"
                 rel="noreferrer"
                 className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full bg-primary px-8 py-4 text-base font-medium text-primary-foreground shadow-lg transition-all hover:opacity-90 active:scale-[0.98]"
@@ -602,7 +648,7 @@ function Contact() {
               </a>
             </div>
             <p className="mt-4 font-mono text-xs text-muted-foreground sm:text-sm" dir="ltr">
-              Direct: {CONTACT.phone}
+              Direct: {profile.phone}
             </p>
           </div>
 
@@ -626,9 +672,19 @@ function Contact() {
           </ul>
         </div>
 
-        <footer className="mt-20 flex flex-col justify-between gap-3 border-t border-border/80 pt-6 text-xs text-muted-foreground sm:mt-24 sm:text-sm md:flex-row">
+        <footer className="mt-20 flex flex-col justify-between items-center gap-4 border-t border-border/80 pt-6 text-xs text-muted-foreground sm:mt-24 sm:text-sm md:flex-row">
           <span>© 2026 Mohamed Ahmed Badr Eldin · {tr(t.contact.rights)}</span>
-          <span className="opacity-80">{tr(t.contact.langs)}</span>
+          <div className="flex items-center gap-4">
+            <span className="opacity-80">{tr(t.contact.langs)}</span>
+            <span>·</span>
+            <Link
+              to="/admin"
+              className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground font-mono transition-colors"
+            >
+              <Lock className="size-3 text-accent" />
+              <span>{lang === "ar" ? "لوحة الإدارة" : "CMS Dashboard"}</span>
+            </Link>
+          </div>
         </footer>
       </div>
     </section>
