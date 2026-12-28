@@ -54,8 +54,8 @@ export const PROJECTS: Project[] = [
       ar: "منصة تشغيلية متكاملة لإدارة وكالات السفر والسياحة",
     },
     description: {
-      en: "An end-to-end management platform engineered to centralize travel agency operations. It replaces disorganized WhatsApp threads and spreadsheets with a unified portal: clients submit structured flight, hotel, and visa requests online, while agency staff manage booking lifecycles, marketer commissions, customer classifications, and direct WhatsApp notifications from one comprehensive administrative dashboard.",
-      ar: "نظام تشغيلي متكامل طوّرته لتنظيم أعمال وكالات السفر والسياحة. يحل مشكلة تشتت الحجوزات بين رسائل الواتساب والجداول اليدوية عبر بوابة موحدة: يقدم العملاء طلبات الطيران والفنادق والتأشيرات إلكترونياً، بينما يدير فريق الوكالة دورة الحجز، وعمولات المسوقين، وتصنيفات العملاء، مع إشعارات واتساب فورية من لوحة تحكم واحدة.",
+      en: "An end-to-end management platform engineered to centralize travel agency operations. It replaces disorganized WhatsApp threads and spreadsheets with a unified portal: clients submit structured flight, hotel, and visa requests online, while agency staff manage booking lifecycles, marketer commissions, customer classifications from one comprehensive administrative dashboard.",
+      ar: "نظام تشغيلي متكامل طوّرته لتنظيم أعمال وكالات السفر والسياحة. يحل مشكلة تشتت الحجوزات بين رسائل الواتساب والجداول اليدوية عبر بوابة موحدة: يقدم العملاء طلبات الطيران والفنادق والتأشيرات إلكترونياً، بينما يدير فريق الوكالة دورة الحجز، وعمولات المسوقين، وتصنيفات العملاء من لوحة تحكم واحدة.",
     },
     features: {
       en: [
@@ -63,14 +63,14 @@ export const PROJECTS: Project[] = [
         "Centralized admin dashboard with visual request tracking and status pipeline",
         "Client directory with VIP tagging, service history, and feedback records",
         "Marketer affiliate system with dedicated tracking links and commission metrics",
-        "Real-time analytics, daily operational reports, WhatsApp alerts, and PWA offline capability",
+        "Real-time analytics, daily operational reports, and PWA offline capability",
       ],
       ar: [
         "نماذج حجز منظمة لخدمات الطيران، الفنادق، التأشيرات، وباقات العمرة والحج والإقامات",
         "لوحة تحكم مركزية لمتابعة حالات الطلبات وإدارتها عبر مسار عمل واضح",
         "قاعدة بيانات للعملاء مع تصنيف كبار العملاء (VIP) وسجل المعاملات والتقييمات",
         "نظام عمولات للمسوقين يوفر رابطاً ولوحة إحصائيات مستقلة لكل مسوق",
-        "تقارير تشغيلية، تحليلات فورية، تكامل مع تنبيهات واتساب، ودعم تطبيق الويب التقدمي (PWA)",
+        "تقارير تشغيلية، تحليلات فورية، ودعم تطبيق الويب التقدمي (PWA)",
       ],
     },
     tech: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL", "PWA"],
@@ -259,7 +259,7 @@ export const STACK: { group: T; items: string[] }[] = [
   {
     group: { en: "Front-end engineering", ar: "تطوير الواجهات" },
     items: [
-      "JavaScript (ES6+) & TypeScript",
+      "JavaScript (ES6+)",
       "Vue.js & Nuxt.js ecosystem",
       "Modern Component Architecture & UI State",
       "HTML5 Semantics & CSS3",
@@ -282,8 +282,7 @@ export const STACK: { group: T; items: string[] }[] = [
     group: { en: "Automation & workflow engines", ar: "الأتمتة ومسارات العمل" },
     items: [
       "n8n Workflow Automation",
-      "Knowledge-Base Support Bots",
-      "Automated Lead Capture & Sheets Sync",
+      "Browser Extensions & Scrapers for Lead Collection",
       "Custom Chrome Extensions",
       "Productivity Automation Scripts",
     ],
@@ -321,8 +320,8 @@ export const t = {
     line2: { en: "a business works", ar: "عمل أي نشاط تجاري" },
     line3: { en: "into software.", ar: "إلى برمجيات." },
     intro: {
-      en: "Front-end developer and founder of Varixo Technology. I build fast, Arabic-first web applications, operations dashboards, and automated workflows that replace messy spreadsheets and manual follow-ups with reliable software — tested in production for clients across multiple regional and global markets (including Saudi Arabia, Sudan, Egypt, and beyond).",
-      ar: "مطوّر واجهات أمامية ومؤسس Varixo Technology. أبني تطبيقات ويب عربية سريعة، ولوحات تحكم تشغيلية، ومسارات أتمتة تختصر فوضى الجداول والعمل اليدوي إلى برمجيات موثوقة — مُطبّقة عملياً لشركات ومكاتب عبر أسواق متعددة تشمل السعودية، السودان، مصر، وعالمياً.",
+      en: "Front-end developer and founder of Varixo Technology. I build fast, Arabic-first web applications, operations dashboards, and automated workflows that replace messy spreadsheets and manual follow-ups with reliable software — production systems for Sudanese travel agencies, built for Arabic-first operations.",
+      ar: "مطوّر واجهات أمامية ومؤسس Varixo Technology. أبني تطبيقات ويب عربية سريعة، ولوحات تحكم تشغيلية، ومسارات أتمتة تختصر فوضى الجداول والعمل اليدوي إلى برمجيات موثوقة — أنظمة إنتاجية لوكالات سفر سودانية، مبنية لعمليات عربية أولاً.",
     },
     cta1: { en: "Let's work together", ar: "لنعمل معاً" },
     cta2: { en: "Explore my work", ar: "استكشف أعمالي" },
@@ -349,7 +348,7 @@ export const t = {
     facts: [
       { k: { en: "3+", ar: "+٣" }, v: { en: "years engineering web applications", ar: "سنوات في هندسة وتطوير تطبيقات الويب" } },
       { k: { en: "11", ar: "١١" }, v: { en: "live production projects & tools", ar: "مشروعاً نشطاً ونظاماً برمجياً بالأسفل" } },
-      { k: { en: "3+", ar: "+٣" }, v: { en: "countries of clients (Saudi Arabia, Sudan, Egypt & globally)", ar: "دول تضم عملاء ومشاريع نشطة (السعودية، السودان، مصر وعالمياً)" } },
+      { k: { en: "5", ar: "٥" }, v: { en: "live agency systems", ar: "أنظمة وكالات نشطة" } },
     ],
   },
   journey: {
@@ -371,8 +370,8 @@ export const t = {
         role: { en: "Independent Front-End Developer", ar: "مطوّر واجهات مستقل" },
         org: { en: "Mostaqel & Direct Clients", ar: "منصة مستقل وعملاء مباشرون" },
         text: {
-          en: "Architected custom web platforms for travel agencies, contracting firms, and real estate offices. Engineered tailored n8n automations including customer support chatbots, automated lead harvesting to Google Sheets, and transactional notification flows.",
-          ar: "تطوير منصات ويب متخصصة لوكالات سفر وشركات مقاولات ومكاتب عقارية، وبناء مسارات أتمتة عبر n8n: شات بوت دعم منظم، وجمع بيانات العملاء آلياً، وأنظمة إشعارات ومتابعة فورية.",
+          en: "Architected custom web platforms for travel agencies, contracting firms, and real estate offices. Built browser extensions and scrapers for lead collection, with n8n workflow automation where needed.",
+          ar: "تطوير منصات ويب متخصصة لوكالات سفر وشركات مقاولات ومكاتب عقارية، وبناء إضافات متصفح وأدوات استخراج لجمع بيانات العملاء، مع أتمتة مسارات العمل عبر n8n عند الحاجة.",
         },
       },
       {
@@ -444,16 +443,16 @@ export const t = {
         n: "C",
         title: { en: "n8n automation & workflow systems", ar: "أتمتة الأعمال وسير العمل الرقمي" },
         text: {
-          en: "Eliminating repetitive busywork through custom n8n pipelines, support bots, automated client lead capture, and synchronized email/WhatsApp notifications.",
-          ar: "التخلص من الإجراءات المتكررة عبر بناء مسارات أتمتة بـ n8n، وروبوتات دعم سريعة، وربط العملاء مباشرة بجداول المتابعة ورسائل التنبيه الآلية.",
+          en: "Eliminating repetitive busywork through n8n workflow automation and structured request intake and follow-up inside the dashboard.",
+          ar: "التخلص من الإجراءات المتكررة عبر أتمتة مسارات العمل بـ n8n، واستقبال الطلبات ومتابعتها بشكل منظم داخل لوحة التحكم.",
         },
       },
       {
         n: "D",
         title: { en: "Data tools & browser automation", ar: "أدوات مخصصة لجمع واستخراج البيانات" },
         text: {
-          en: "Developing custom browser extensions and scrapers — such as automated lead extractors from Google Maps into organized Google Sheets dashboards.",
-          ar: "برمجة إضافات متصفح وأدوات مخصصة لاستخراج وتنظيم البيانات، مثل استخراج العملاء المستهدفين من خرائط Google وتفريغها تلقائياً في جداول عمل مرتبة.",
+          en: "Developing custom browser extensions and scrapers for lead collection — such as extracting business leads from Google Maps into structured records.",
+          ar: "برمجة إضافات متصفح وأدوات مخصصة لجمع بيانات العملاء المستهدفين، مثل استخراج بيانات الأنشطة من خرائط Google وتنظيمها في سجلات مرتبة.",
         },
       },
     ],
